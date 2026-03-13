@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Before Midnight — Practical Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-light: #4a4a4a;
+    --ink-faint: #8a8a8a;
+    --rule: #d4d0c8;
+    --fill: #f5f2eb;
+    --accent: #2c4a3e;
+    --accent-warm: #8b4513;
+    --page: #fefcf8;
+    --check-size: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: #e8e4db;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SCREEN NAV ── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .nav-title { font-style: italic; font-size: 13px; opacity: 0.9; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+  /* ── PAGES ── */
+  .page {
+    background: var(--page);
+    max-width: 740px;
+    margin: 80px auto 40px;
+    padding: 64px 72px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    page-break-after: always;
+    position: relative;
+  }
+  .page + .page { margin-top: 32px; }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    padding: 80px 72px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 32px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .cover h1 em { font-style: italic; color: #a8c4b8; }
+  .cover-sub {
+    font-size: 13px;
+    opacity: 0.65;
+    font-style: italic;
+    margin-bottom: 48px;
+    line-height: 1.5;
+    max-width: 400px;
+  }
+  .cover-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 auto 32px;
+  }
+  .cover-tools-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    width: 100%;
+    max-width: 360px;
+  }
+  .cover-tools-list li {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tool-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    opacity: 0.3;
+    min-width: 24px;
+  }
+
+  /* ── TOOL HEADERS ── */
+  .tool-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  .tool-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .tool-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .tool-header h2 em { color: var(--accent); }
+  .tool-desc {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-light);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+    letter-spacing: 0.02em;
+  }
+  h3:first-child { margin-top: 0; }
+  p {
+    margin-bottom: 12px;
+    color: var(--ink-light);
+    font-size: 13.5px;
+  }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* ── WRITE-IN LINE ── */
+  .write-line {
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    width: 100%;
+    padding: 6px 4px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    display: block;
+    margin: 4px 0 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .write-line:focus { border-bottom-color: var(--accent); }
+  .write-line::placeholder { color: #ccc; font-style: italic; font-size: 13px; }
+
+  .write-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* ── CHECKBOX ── */
+  .check-list { list-style: none; margin: 0 0 20px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    width: var(--check-size);
+    height: var(--check-size);
+    min-width: var(--check-size);
+    border: 1.5px solid var(--rule);
+    border-radius: 2px;
+    margin-top: 3px;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .check-box:hover { border-color: var(--accent); }
+  .check-box.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check-box.checked::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 1px;
+    width: 8px; height: 5px;
+    border-left: 1.5px solid #fff;
+    border-bottom: 1.5px solid #fff;
+    transform: rotate(-45deg);
+  }
+  .check-sub {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    display: block;
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 16px 0; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--fill);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    border-radius: 2px;
+  }
+  .card-title {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* ── SCALE WIDGET ── */
+  .scale-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+  .scale-label { min-width: 90px; color: var(--ink-light); font-size: 12px; }
+  .scale-dots {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+  }
+  .scale-dot {
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--rule);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--ink-faint);
+    transition: all 0.15s;
+    font-family: 'Source Serif 4', serif;
+    background: #fff;
+  }
+  .scale-dot:hover { border-color: var(--accent); }
+  .scale-dot.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── NIGHT TRACKER ── */
+  .night-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .night-cell {
+    border: 1.5px solid var(--rule);
+    padding: 10px 6px;
+    text-align: center;
+    border-radius: 2px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .night-cell:hover { border-color: var(--accent); }
+  .night-cell.done { background: var(--accent); border-color: var(--accent); }
+  .night-cell.done .night-num { color: rgba(255,255,255,0.7); }
+  .night-cell.done .night-focus { color: #fff; }
+  .night-cell.done .night-icons span { color: rgba(255,255,255,0.9); }
+  .night-cell.deviation { background: #fff8f0; border-color: var(--accent-warm); }
+  .night-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink-faint);
+    line-height: 1;
+  }
+  .night-focus {
+    font-size: 9px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .night-icons { display: flex; justify-content: center; gap: 3px; flex-wrap: wrap; }
+  .night-icons span { font-size: 11px; cursor: pointer; }
+
+  .night-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    flex-wrap: wrap;
+  }
+  .night-legend span { display: flex; align-items: center; gap: 6px; }
+  .legend-box {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+  }
+  .legend-box.done { background: var(--accent); border-color: var(--accent); }
+  .legend-box.dev { background: #fff8f0; border-color: var(--accent-warm); }
+
+  /* ── STIMULATION TABLE ── */
+  .stim-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .stim-table th {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--rule);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+  }
+  .stim-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .stim-table tr:last-child td { border-bottom: none; }
+  .stim-table tr:hover td { background: var(--fill); }
+  .cost-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cost-high { background: #fde8e8; color: #9b1c1c; }
+  .cost-med { background: #fef3c7; color: #78350f; }
+  .cost-low { background: #d1fae5; color: #065f46; }
+  .cost-free { background: #e0f2fe; color: #0c4a6e; }
+
+  /* ── MEASUREMENT TABLE ── */
+  .measure-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .measure-table th {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--fill);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+  }
+  .measure-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  .measure-table tr:last-child td { border-bottom: none; }
+  .measure-input {
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 4px 2px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    width: 100%;
+    background: transparent;
+    outline: none;
+    color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  .measure-input:focus { border-bottom-color: var(--accent); }
+
+  /* ── READER TYPE ── */
+  .type-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .type-card {
+    border: 1.5px solid var(--rule);
+    padding: 18px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .type-card:hover { border-color: var(--accent); }
+  .type-card.selected { border-color: var(--accent); background: var(--fill); }
+  .type-card.selected::before {
+    content: '✓';
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .type-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .type-desc { font-size: 12px; color: var(--ink-light); line-height: 1.5; }
+  .type-need {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-style: italic;
+    border-top: 1px solid var(--rule);
+    padding-top: 8px;
+  }
+
+  /* ── DIVIDERS ── */
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 28px 0; }
+  .rule-thick { border: none; border-top: 2px solid var(--accent); margin: 32px 0; }
+
+  /* ── FOOTNOTE ── */
+  .footnote {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    font-style: italic;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 32px;
+    line-height: 1.6;
+  }
+
+  /* ── INLINE HIGHLIGHT ── */
+  .highlight {
+    background: var(--fill);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .nav { display: none; }
+    .page {
+      max-width: 100%;
+      margin: 0;
+      padding: 48px 56px;
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+    }
+    .write-line { border-bottom: 1px solid #ccc; }
+    .check-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cost-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .night-cell.done { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .stim-table tr:hover td { background: transparent; }
+    .type-card.selected { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ── SNAPSHOT GRID ── */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .snapshot-block {
+    border: 1px solid var(--rule);
+    padding: 18px;
+    background: #fff;
+    border-radius: 2px;
+  }
+  .snapshot-q {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-title">Sleep Before Midnight — Practical Tools</span>
+  <div class="nav-links">
+    <a href="#diagnostic">Diagnostic</a>
+    <a href="#deceleration">Deceleration Window</a>
+    <a href="#stimulation">Stimulation Guide</a>
+    <a href="#tracker">14-Night Tracker</a>
+    <a href="#measurement">Results</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     COVER
+═══════════════════════════════════════════ -->
+<div class="page cover">
+  <p class="cover-eyebrow">Companion Workbook</p>
+  <h1><em>Sleep Before Midnight</em></h1>
+  <p class="cover-sub">For Everyone Who Knows Better<br>and Still Scrolls Until 1 AM</p>
+  <div class="cover-divider"></div>
+  <ul class="cover-tools-list">
+    <li><span class="tool-num">01</span> Reader Diagnostic</li>
+    <li><span class="tool-num">02</span> Deceleration Window Planner</li>
+    <li><span class="tool-num">03</span> Stimulation Budget Guide</li>
+    <li><span class="tool-num">04</span> 14-Night Protocol Tracker</li>
+    <li><span class="tool-num">05</span> Night 15 Measurement Sheet</li>
+  </ul>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOOL 01 — READER DIAGNOSTIC
+═══════════════════════════════════════════ -->
+<div class="page" id="diagnostic">
+  <div class="tool-header">
+    <span class="tool-label">Tool 01</span>
+    <h2>The Reader <em>Diagnostic</em></h2>
+    <p class="tool-desc">Complete this before Chapter 1. It takes 60 seconds and tells you which of the three reader types you are — which determines which interventions matter most for you.</p>
+  </div>
+
+  <h3>Part A — The Honest Sentence</h3>
+  <p>Complete this without editing. Write the first true thing, not the most acceptable one.</p>
+  <span class="write-label">When I'm scrolling at midnight, what I'm actually getting is...</span>
+  <input class="write-line" type="text" placeholder="write here">
+  <input class="write-line" type="text" placeholder="or continue here if needed">
+
+  <hr class="rule">
+
+  <h3>Part B — Your Reader Type</h3>
+  <p>Read all three. Select the one that fits most honestly — not ideally, honestly. Click or tick the box.</p>
+
+  <div class="type-cards">
+    <div class="type-card" onclick="this.classList.toggle('selected')">
+      <span class="type-name">The Revenge Procrastinator</span>
+      <p class="type-desc">The day belonged to everyone else. Late nights feel like the only hours that are genuinely yours. Putting the phone down means the day is officially over — and the day never gave you what you needed.</p>
+      <p class="type-need">Core need: <strong>autonomy</strong></p>
+    </div>
+    <div class="type-card" onclick="this.classList.toggle('selected')">
+      <span class="type-name">The Wired Professional</span>
+      <p class="type-desc">The brain runs loud. The moment stimulation stops, the mental noise starts — unfinished problems, tomorrow's agenda, the thing that happened at 3 PM. The phone keeps it at arm's length.</p>
+      <p class="type-need">Core need: <strong>noise</strong></p>
+    </div>
+    <div class="type-card" onclick="this.classList.toggle('selected')">
+      <span class="type-name">The Doom Scroller</span>
+      <p class="type-desc">Not really enjoying it. Not really choosing it. The phone is just there — familiar, frictionless, and slightly better than lying in the dark with your own thoughts at 12:45 AM.</p>
+      <p class="type-need">Core need: <strong>quiet dissociation</strong></p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Part C — Your Baseline Numbers</h3>
+  <p>Record these tonight and tomorrow night. Don't change anything yet — you're just measuring.</p>
+
+  <div class="snapshot-grid">
+    <div class="snapshot-block">
+      <span class="snapshot-q">Night 1</span>
+      <span class="write-label">Time phone picked up after dinner</span>
+      <input class="write-line" type="text" placeholder="e.g. 8:45 PM">
+      <span class="write-label">Intended sleep time</span>
+      <input class="write-line" type="text" placeholder="e.g. 11:00 PM">
+      <span class="write-label">Actual sleep time</span>
+      <input class="write-line" type="text" placeholder="e.g. 1:15 AM">
+    </div>
+    <div class="snapshot-block">
+      <span class="snapshot-q">Night 2</span>
+      <span class="write-label">Time phone picked up after dinner</span>
+      <input class="write-line" type="text" placeholder="e.g. 9:00 PM">
+      <span class="write-label">Intended sleep time</span>
+      <input class="write-line" type="text" placeholder="e.g. 11:00 PM">
+      <span class="write-label">Actual sleep time</span>
+      <input class="write-line" type="text" placeholder="e.g. 12:50 AM">
+    </div>
+  </div>
+
+  <h3>Part D — The 9:30 PM Audit</h3>
+  <p>Set a reminder for 9:30 PM tonight. When it fires, answer these four questions honestly.</p>
+
+  <div class="snapshot-grid">
+    <div class="snapshot-block">
+      <span class="snapshot-q">Night 1 — 9:30 PM</span>
+      <span class="write-label">What are you doing right now? (be specific)</span>
+      <input class="write-line" type="text" placeholder="">
+      <span class="write-label">How long continuously?</span>
+      <input class="write-line" type="text" placeholder="e.g. 45 minutes">
+      <span class="write-label">Activation level (1–10)</span>
+      <div class="scale-row">
+        <div class="scale-dots" id="audit1-scale">
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',0)">1</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',1)">2</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',2)">3</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',3)">4</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',4)">5</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',5)">6</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',6)">7</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',7)">8</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',8)">9</div>
+          <div class="scale-dot" onclick="toggleScale('audit1-scale',9)">10</div>
+        </div>
+      </div>
+      <span class="write-label">What do you expect to be doing at 11 PM?</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+    <div class="snapshot-block">
+      <span class="snapshot-q">Night 2 — 9:30 PM</span>
+      <span class="write-label">What are you doing right now? (be specific)</span>
+      <input class="write-line" type="text" placeholder="">
+      <span class="write-label">How long continuously?</span>
+      <input class="write-line" type="text" placeholder="e.g. 30 minutes">
+      <span class="write-label">Activation level (1–10)</span>
+      <div class="scale-row">
+        <div class="scale-dots" id="audit2-scale">
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',0)">1</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',1)">2</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',2)">3</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',3)">4</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',4)">5</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',5)">6</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',6)">7</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',7)">8</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',8)">9</div>
+          <div class="scale-dot" onclick="toggleScale('audit2-scale',9)">10</div>
+        </div>
+      </div>
+      <span class="write-label">What do you expect to be doing at 11 PM?</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+  </div>
+
+  <p class="footnote">Keep this page. The baseline numbers recorded here are the "before" measurement that Night 15 will compare against. Without them, the transformation has no reference point.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOOL 02 — DECELERATION WINDOW PLANNER
+═══════════════════════════════════════════ -->
+<div class="page" id="deceleration">
+  <div class="tool-header">
+    <span class="tool-label">Tool 02</span>
+    <h2>The Deceleration <em>Window Planner</em></h2>
+    <p class="tool-desc">Complete this after reading Chapter 4. Design your personal 90-minute window — not someone else's ideal evening, yours. Be honest, not aspirational.</p>
+  </div>
+
+  <h3>The Pre-Decision</h3>
+  <p>The phone leaves the room before the vulnerable window opens. This is non-negotiable.</p>
+
+  <div class="two-col">
+    <div>
+      <span class="write-label">Alarm time (recommended: 8:50 PM)</span>
+      <input class="write-line" type="text" placeholder="8:50 PM">
+      <span class="write-label">Alarm label</span>
+      <input class="write-line" type="text" placeholder='"10 minutes"'>
+    </div>
+    <div>
+      <span class="write-label">Phone deposit location (not bedroom, not living area)</span>
+      <input class="write-line" type="text" placeholder="e.g. kitchen drawer">
+      <span class="write-label">Alarm clock alternative (if needed)</span>
+      <input class="write-line" type="text" placeholder="e.g. bedside clock ordered">
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>The Transition Signal</h3>
+  <p>One brief, sensory, consistent action that tells your nervous system: the day is over, the descent has begun. The same action every night.</p>
+
+  <span class="write-label">My transition signal (specific action, not a general intention)</span>
+  <input class="write-line" type="text" placeholder="e.g. dim the lights and make a specific drink I only have in the evenings">
+  <span class="write-label">Time it occurs</span>
+  <input class="write-line" type="text" placeholder="e.g. 9:00 PM, immediately after phone goes in drawer">
+
+  <hr class="rule">
+
+  <h3>The 90-Minute Window</h3>
+  <p>Choose activities you would <em>actually</em> do on a tired Wednesday. At least one must have a natural ending point. Total stimulation budget: 4 points or under.</p>
+
+  <div class="card" style="margin-bottom:14px">
+    <span class="card-title">Anchor Activity 1 — 9:30 to 10:15 PM</span>
+    <span class="write-label">What I'll actually do</span>
+    <input class="write-line" type="text" placeholder="e.g. one chosen TV episode (not autoplay)">
+    <div class="two-col" style="gap:16px; margin-top:4px">
+      <div>
+        <span class="write-label">Stimulation cost (see Tool 03)</span>
+        <input class="write-line" type="text" placeholder="e.g. 2 points">
+      </div>
+      <div>
+        <span class="write-label">Natural ending point?</span>
+        <input class="write-line" type="text" placeholder="Yes / No">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <span class="card-title">Anchor Activity 2 — 10:15 to 10:45 PM</span>
+    <span class="write-label">What I'll actually do</span>
+    <input class="write-line" type="text" placeholder="e.g. light reading — something undemanding">
+    <div class="two-col" style="gap:16px; margin-top:4px">
+      <div>
+        <span class="write-label">Stimulation cost</span>
+        <input class="write-line" type="text" placeholder="e.g. 1 point">
+      </div>
+      <div>
+        <span class="write-label">Natural ending point?</span>
+        <input class="write-line" type="text" placeholder="Yes / No">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <span class="card-title">Final 20 Minutes — 10:40 to 11:00 PM</span>
+    <span class="write-label">What I'll do (or not do) — cost must be 0 points</span>
+    <input class="write-line" type="text" placeholder="e.g. sit with a drink, no screen — nothing new introduced">
+    <span class="write-label">Stimulation cost</span>
+    <input class="write-line" type="text" placeholder="0 points">
+  </div>
+
+  <div class="two-col">
+    <div>
+      <span class="write-label">Total estimated budget</span>
+      <input class="write-line" type="text" placeholder="___ points (target: 4 or under)">
+    </div>
+    <div>
+      <span class="write-label">Budget-breaking escape route (physical action)</span>
+      <input class="write-line" type="text" placeholder="e.g. move from couch to bedroom">
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>The Substitute</h3>
+  <p>Return to your Chapter 1 sentence. What is the simplest thing that serves the same function at a lower cost?</p>
+
+  <div class="three-col">
+    <div class="card">
+      <span class="card-title">If Revenge Procrastinator</span>
+      <p style="font-size:12px; margin:0">Something unstructured and unchosen by obligation. Asks nothing of you.</p>
+      <span class="write-label" style="margin-top:10px">My substitute</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+    <div class="card">
+      <span class="card-title">If Wired Professional</span>
+      <p style="font-size:12px; margin:0">Something engaging enough to occupy without activating. Has an end point.</p>
+      <span class="write-label" style="margin-top:10px">My substitute</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+    <div class="card">
+      <span class="card-title">If Doom Scroller</span>
+      <p style="font-size:12px; margin:0">Something gentle and physical. Reintroduces the body to rest without a device.</p>
+      <span class="write-label" style="margin-top:10px">My substitute</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+  </div>
+
+  <p class="footnote">Once completed, photograph this page or place it somewhere visible at 9:30 PM. A plan you can see is more powerful than one you remember vaguely.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOOL 03 — STIMULATION BUDGET GUIDE
+═══════════════════════════════════════════ -->
+<div class="page" id="stimulation">
+  <div class="tool-header">
+    <span class="tool-label">Tool 03</span>
+    <h2>The Stimulation <em>Budget Guide</em></h2>
+    <p class="tool-desc">A reference card for the 9:30–11:00 PM window. Target: 4 points or under. Overspend and the invoice arrives at midnight.</p>
+  </div>
+
+  <table class="stim-table">
+    <thead>
+      <tr>
+        <th>Activity</th>
+        <th>Examples</th>
+        <th style="white-space:nowrap">Cost / 30 min</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Short-form algorithmic content</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">TikTok, Reels, Twitter/X, YouTube Shorts, news feeds</td>
+        <td><span class="cost-badge cost-high">4–5 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Work — any kind</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Emails, planning, problem-solving, responding to messages</td>
+        <td><span class="cost-badge cost-high">4–5 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Long-form streaming (new)</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">New drama series, film, documentary — unfamiliar content</td>
+        <td><span class="cost-badge cost-med">2–3 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Stimulating reading</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Thriller, absorbing non-fiction, news, anything page-turning</td>
+        <td><span class="cost-badge cost-med">2 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Vigorous physical activity</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Exercise, intense stretching, anything that raises heart rate</td>
+        <td><span class="cost-badge cost-med">3–4 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Familiar rewatch</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">A show you've seen before, something undemanding and known</td>
+        <td><span class="cost-badge cost-low">1–2 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Light reading</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Easy fiction, essays, familiar material — gentle pace</td>
+        <td><span class="cost-badge cost-low">1 pt</span></td>
+      </tr>
+      <tr>
+        <td><strong>Gentle physical activity</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Slow walk, light stretching, tidying, easy movement</td>
+        <td><span class="cost-badge cost-low">0–1 pts</span></td>
+      </tr>
+      <tr>
+        <td><strong>Low-stakes conversation</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Light chat, easy catch-up — nothing emotionally heavy</td>
+        <td><span class="cost-badge cost-low">1 pt</span></td>
+      </tr>
+      <tr>
+        <td><strong>Passive sensory activities</strong></td>
+        <td style="color:var(--ink-light); font-size:12px">Warm shower, sitting outside, music without a screen, warm drink</td>
+        <td><span class="cost-badge cost-free">0 pts</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="rule">
+
+  <h3>Evening Budget Calculator</h3>
+  <p>Use this to estimate tonight's spend before the window opens — not after it's already over.</p>
+
+  <div class="card">
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:12px; align-items:end; margin-bottom:8px">
+      <span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint)">Activity</span>
+      <span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint)">Duration</span>
+      <span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint)">Est. Cost</span>
+    </div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:10px; margin-bottom:6px">
+      <input class="write-line" type="text" placeholder="9:30–10:15 PM activity" style="margin:0">
+      <input class="write-line" type="text" placeholder="45 min" style="margin:0">
+      <input class="write-line" type="text" placeholder="___ pts" style="margin:0">
+    </div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:10px; margin-bottom:6px">
+      <input class="write-line" type="text" placeholder="10:15–10:45 PM activity" style="margin:0">
+      <input class="write-line" type="text" placeholder="30 min" style="margin:0">
+      <input class="write-line" type="text" placeholder="___ pts" style="margin:0">
+    </div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:10px; margin-bottom:14px">
+      <input class="write-line" type="text" placeholder="10:45–11:00 PM (must be 0)" style="margin:0">
+      <input class="write-line" type="text" placeholder="15 min" style="margin:0">
+      <input class="write-line" type="text" placeholder="0 pts" style="margin:0">
+    </div>
+    <div style="border-top: 1px solid var(--rule); padding-top:12px; display:flex; justify-content:space-between; align-items:center">
+      <span style="font-size:12px; color:var(--ink-light)">Total estimated budget tonight</span>
+      <div style="display:flex; align-items:center; gap:16px">
+        <input class="write-line" type="text" placeholder="___ points" style="margin:0; width:100px; text-align:center">
+        <span style="font-size:11px; color:var(--ink-faint); font-style:italic">target: 4 or under</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    The budget doesn't require a stopwatch. It requires a rough honest estimate at 9:30 PM of what the next 90 minutes will cost — and a willingness to swap one expensive activity for a cheaper one when the total looks like it's heading over.
+  </div>
+
+  <p class="footnote">Note on conversations: a light social chat costs about 1 point. A difficult or emotionally heavy conversation costs 3–4. If a hard conversation happens in the evening window, treat it as high-cost and adjust the remaining activities accordingly.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOOL 04 — 14-NIGHT TRACKER
+═══════════════════════════════════════════ -->
+<div class="page" id="tracker">
+  <div class="tool-header">
+    <span class="tool-label">Tool 04</span>
+    <h2>The 14-Night <em>Protocol Tracker</em></h2>
+    <p class="tool-desc">One focus per night. The phone drawer runs every night regardless. Click a cell to mark it complete — or mark D for deviation and hold the anchor tomorrow morning.</p>
+  </div>
+
+  <div class="night-grid" id="nightGrid"></div>
+
+  <div class="night-legend">
+    <span><div class="legend-box done"></div> Completed</span>
+    <span><div class="legend-box dev"></div> Deviation (D) — hold anchor next morning</span>
+    <span><div class="legend-box"></div> Not yet</span>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Nightly Focus Reference</h3>
+
+  <table class="stim-table">
+    <thead>
+      <tr>
+        <th>Night</th>
+        <th>Primary Focus</th>
+        <th>Key Checkpoints</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="font-weight:600; color:var(--accent)">1</td><td>Baseline Night</td><td style="font-size:12px; color:var(--ink-light)">Phone in drawer · Record 3 baseline numbers</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">2</td><td>Transition Signal</td><td style="font-size:12px; color:var(--ink-light)">Drawer + transition signal · Wake anchor held this morning</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">3</td><td>First Anchor Activity</td><td style="font-size:12px; color:var(--ink-light)">Drawer · Signal · Anchor 1 (9:30–10:15)</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">4</td><td>Complete Deceleration Window</td><td style="font-size:12px; color:var(--ink-light)">Drawer · Signal · Anchor 1 · Anchor 2 · Final 20 mins clear</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">5</td><td>Hold and Notice</td><td style="font-size:12px; color:var(--ink-light)">Full system · Record activation score at 10:45 PM</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">6</td><td>Sunday Question</td><td style="font-size:12px; color:var(--ink-light)">Full system · Sunday protection if applicable</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">7</td><td>Week One Review</td><td style="font-size:12px; color:var(--ink-light)">Full system · Record Week 1 average numbers</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">8</td><td>The Stress Test</td><td style="font-size:12px; color:var(--ink-light)">Full system on a complicated night · Deviation protocol if needed</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">9</td><td>Habit Audit</td><td style="font-size:12px; color:var(--ink-light)">Full system · Rate drawer effort vs Night 1</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">10</td><td>Substitute Check</td><td style="font-size:12px; color:var(--ink-light)">Full system · Revisit Chapter 1 sentence · Adjust if needed</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">11</td><td>Protect the Final 20</td><td style="font-size:12px; color:var(--ink-light)">Full system · Final 20 mins non-negotiable · Compare activation scores</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">12</td><td>The Low-Effort Night</td><td style="font-size:12px; color:var(--ink-light)">Full system · No tracking · Does it feel easier than Night 1?</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">13</td><td>Identify the One Rule</td><td style="font-size:12px; color:var(--ink-light)">Full system · Write down your One Rule</td></tr>
+      <tr><td style="font-weight:600; color:var(--accent)">14</td><td>Last Structured Night</td><td style="font-size:12px; color:var(--ink-light)">Full system · Sleep · Record Night 15 numbers in the morning</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="rule">
+
+  <h3>The Deviation Protocol</h3>
+  <p>When a night goes off-plan, the response is always the same two steps — no improvisation, no self-assessment.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <span class="card-title">Step 1 — Hold the anchor</span>
+      <p style="font-size:13px; margin:0">The wake alarm fires at the scheduled time regardless of what time you slept. No sleep-in recovery. The anchor is the reset mechanism and it only works if it holds.</p>
+    </div>
+    <div class="card">
+      <span class="card-title">Step 2 — Note it, don't narrate it</span>
+      <p style="font-size:13px; margin:0">Mark the night D. One letter. No explanation. A deviation is a data point, not a verdict. The protocol resumes that evening from wherever it was interrupted.</p>
+    </div>
+  </div>
+
+  <p class="footnote">The Deviation Protocol has no third step. No catch-up, no doubling down. The system's response to a missed night is identical to a held one: the anchor fires, the evening runs, the protocol continues.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOOL 05 — NIGHT 15 MEASUREMENT
+═══════════════════════════════════════════ -->
+<div class="page" id="measurement">
+  <div class="tool-header">
+    <span class="tool-label">Tool 05</span>
+    <h2>The Night 15 <em>Measurement Sheet</em></h2>
+    <p class="tool-desc">Complete this on the morning after Night 14 — before checking your phone, before the day begins. These three numbers are the proof the book promised on page one.</p>
+  </div>
+
+  <h3>Step 1 — Record Your Night 15 Numbers</h3>
+
+  <table class="measure-table">
+    <thead>
+      <tr>
+        <th>Measurement</th>
+        <th>How to calculate</th>
+        <th>Your number</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Average sleep time</strong><br><span style="font-size:12px; color:var(--ink-faint)">across 14 nights</span></td>
+        <td style="font-size:12px; color:var(--ink-light)">Add up each night's approximate sleep time. Divide by 14.</td>
+        <td><input class="measure-input" type="text" placeholder="e.g. 11:45 PM"></td>
+      </tr>
+      <tr>
+        <td><strong>Average wake time</strong><br><span style="font-size:12px; color:var(--ink-faint)">across 14 nights</span></td>
+        <td style="font-size:12px; color:var(--ink-light)">Should be close to your anchor time most days. Note any outliers.</td>
+        <td><input class="measure-input" type="text" placeholder="e.g. 7:05 AM"></td>
+      </tr>
+      <tr>
+        <td><strong>Easier mornings</strong><br><span style="font-size:12px; color:var(--ink-faint)">out of 14</span></td>
+        <td style="font-size:12px; color:var(--ink-light)">Mornings that felt different — less combative, more like a beginning than an interruption.</td>
+        <td><input class="measure-input" type="text" placeholder="e.g. 9 out of 14"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="rule">
+
+  <h3>Step 2 — Retrieve Your Baseline (Tool 01)</h3>
+  <p>Pull the numbers from the Diagnostic sheet. Record them here alongside your Night 15 numbers.</p>
+
+  <table class="measure-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Baseline (Tool 01)</th>
+        <th>Night 15</th>
+        <th>Difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Average sleep time</td>
+        <td><input class="measure-input" type="text" placeholder="from Tool 01"></td>
+        <td><input class="measure-input" type="text" placeholder="from above"></td>
+        <td><input class="measure-input" type="text" placeholder="mins earlier/later"></td>
+      </tr>
+      <tr>
+        <td>Average wake time</td>
+        <td><input class="measure-input" type="text" placeholder="from Tool 01"></td>
+        <td><input class="measure-input" type="text" placeholder="from above"></td>
+        <td><input class="measure-input" type="text" placeholder="mins earlier/later"></td>
+      </tr>
+      <tr>
+        <td>Easier mornings</td>
+        <td><input class="measure-input" type="text" placeholder="from Tool 01"></td>
+        <td><input class="measure-input" type="text" placeholder="from above"></td>
+        <td><input class="measure-input" type="text" placeholder="more / fewer"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="rule">
+
+  <h3>Step 3 — Read Your Result</h3>
+
+  <div class="three-col">
+    <div class="card">
+      <span class="card-title">Substantial Gap</span>
+      <p style="font-size:12px; margin-bottom:8px; color:var(--ink)">Sleep time moved <strong>60+ minutes</strong> earlier. Easier mornings doubled or more.</p>
+      <p style="font-size:12px; color:var(--ink-light); margin:0">The system has delivered its full effect. Move to the One Rule as your maintenance protocol.</p>
+    </div>
+    <div class="card">
+      <span class="card-title">Modest Gap</span>
+      <p style="font-size:12px; margin-bottom:8px; color:var(--ink)">Sleep time moved <strong>20–30 minutes</strong> earlier. A handful of easier mornings.</p>
+      <p style="font-size:12px; color:var(--ink-light); margin:0">The system is working. Run another 7 nights before stepping down to the One Rule. The mechanism is sound.</p>
+    </div>
+    <div class="card">
+      <span class="card-title">Small Gap</span>
+      <p style="font-size:12px; margin-bottom:8px; color:var(--ink)">Less than <strong>15 minutes</strong> of movement. Mornings largely unchanged.</p>
+      <p style="font-size:12px; color:var(--ink-light); margin:0">One lock from Chapter 1 wasn't addressed in practice. Return to your reader type chapter and find the gap.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Step 4 — The One Rule</h3>
+  <p>The single component identified on Night 13 that holds the system together permanently. Write it here where you'll find it.</p>
+
+  <div class="highlight">
+    My One Rule is: <input class="write-line" type="text" placeholder="e.g. phone in the kitchen drawer by 8:50 PM every night" style="display:inline-block; width:70%; margin-left:8px; vertical-align:bottom">
+  </div>
+
+  <div class="two-col" style="margin-top:20px">
+    <div class="card">
+      <span class="card-title">Wake Anchor</span>
+      <span class="write-label">My anchor time</span>
+      <input class="write-line" type="text" placeholder="_____ AM, every day">
+      <span class="write-label">My first physical action</span>
+      <input class="write-line" type="text" placeholder="e.g. feet on floor, blind open">
+    </div>
+    <div class="card">
+      <span class="card-title">Sunday Protection</span>
+      <span class="write-label">Sunday rule</span>
+      <input class="write-line" type="text" placeholder="Weekday rules — every Sunday">
+      <span class="write-label">Why it matters to me</span>
+      <input class="write-line" type="text" placeholder="">
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="highlight" style="text-align:center; font-size:15px; padding:24px 32px; border-left:none; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); background: var(--fill)">
+    <em>The One Rule. The anchor. The drawer.</em><br>
+    <span style="font-size:12px; color:var(--ink-faint); margin-top:8px; display:block; letter-spacing:0.08em">Goodnight.</span>
+  </div>
+
+  <p class="footnote">On the nights you slip — and some nights you will — you now know something you didn't know before page one. You know it's fixable. You know exactly how. And you know it takes fourteen nights.</p>
+</div>
+
+<script>
+  // Checkbox toggling
+  document.querySelectorAll('.check-box').forEach(box => {
+    box.addEventListener('click', () => box.classList.toggle('checked'));
+  });
+
+  // Scale dot toggling (single select per group)
+  function toggleScale(id, idx) {
+    const dots = document.getElementById(id).querySelectorAll('.scale-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  // Night tracker
+  const nights = [
+    { n: 1,  focus: "Baseline Night",             icons: ["📱","📝"] },
+    { n: 2,  focus: "Transition Signal",           icons: ["📱","✨"] },
+    { n: 3,  focus: "First Anchor Activity",       icons: ["📱","✨","1️⃣"] },
+    { n: 4,  focus: "Complete Window",             icons: ["📱","✨","1️⃣","2️⃣"] },
+    { n: 5,  focus: "Hold & Notice",               icons: ["📱","✨","1️⃣","2️⃣","👁"] },
+    { n: 6,  focus: "Sunday Question",             icons: ["📱","🌙"] },
+    { n: 7,  focus: "Week 1 Review",               icons: ["📱","📊"] },
+    { n: 8,  focus: "Stress Test",                 icons: ["📱","💪"] },
+    { n: 9,  focus: "Habit Audit",                 icons: ["📱","🔍"] },
+    { n: 10, focus: "Substitute Check",            icons: ["📱","🔄"] },
+    { n: 11, focus: "Protect Final 20",            icons: ["📱","⏱"] },
+    { n: 12, focus: "Low-Effort Night",            icons: ["📱","😌"] },
+    { n: 13, focus: "Identify One Rule",           icons: ["📱","⭐"] },
+    { n: 14, focus: "Last Structured Night",       icons: ["📱","🏁"] },
+  ];
+
+  const grid = document.getElementById('nightGrid');
+  const states = new Array(14).fill(0); // 0=empty, 1=done, 2=deviation
+
+  function renderNights() {
+    grid.innerHTML = '';
+    nights.forEach((night, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'night-cell' +
+        (states[i] === 1 ? ' done' : states[i] === 2 ? ' deviation' : '');
+      cell.innerHTML = `
+        <div class="night-num">${night.n}</div>
+        <div class="night-focus">${night.focus}</div>
+        <div class="night-icons">${night.icons.map(ic => `<span>${ic}</span>`).join('')}</div>
+      `;
+      cell.addEventListener('click', () => {
+        states[i] = (states[i] + 1) % 3;
+        renderNights();
+      });
+      grid.appendChild(cell);
+    });
+  }
+  renderNights();
+</script>
+</body>
+</html>
